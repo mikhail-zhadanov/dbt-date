@@ -54,3 +54,10 @@
     {%- else -%} {{ dbt_date.month_name_localized(date, short, language) }}
     {%- endif -%}
 {%- endmacro %}
+
+{%- macro exasol__month_name(date, short, language) -%}
+    {%- if language == "default" -%}
+        {%- set f = "Mon" if short else "Month" -%} initcap(trim(to_char({{ date }}, '{{ f }}')))
+    {%- else -%} {{ dbt_date.month_name_localized(date, short, language) }}
+    {%- endif -%}
+{%- endmacro %}

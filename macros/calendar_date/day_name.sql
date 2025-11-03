@@ -54,3 +54,10 @@
     {%- else -%} {{ dbt_date.day_name_localized(date, short, language) }}
     {%- endif -%}
 {%- endmacro -%}
+
+{%- macro exasol__day_name(date, short, language) -%}
+    {%- if language == "default" -%}
+        {%- set f = "Dy" if short else "Day" -%} trim(to_char({{ date }}, '{{ f }}'))
+    {%- else -%} {{ dbt_date.day_name_localized(date, short, language) }}
+    {%- endif -%}
+{%- endmacro -%}

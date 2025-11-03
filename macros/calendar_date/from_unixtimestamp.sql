@@ -111,9 +111,9 @@
 
 {%- macro exasol__from_unixtimestamp(epochs, format) -%}
     {%- if format == "seconds" -%}
-        from_posix_time({{ epochs }})
+        convert_tz(from_posix_time({{ epochs }}), dbtimezone, 'UTC')
     {%- elif format == "milliseconds" -%}
-        from_posix_time({{ epochs }} / 1000)
+        convert_tz(from_posix_time({{ epochs }} / 1000), dbtimezone, 'UTC')
     {%- else -%}
         {{
             exceptions.raise_compiler_error(

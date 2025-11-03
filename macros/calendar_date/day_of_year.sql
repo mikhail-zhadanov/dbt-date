@@ -21,5 +21,5 @@
 {%- endmacro %}
 
 {%- macro exasol__day_of_year(date) -%}
-    extract(doy from {{ date }})
+    cast(to_char({{ date }}, 'DDD') as {{ dbt.type_int() }})
 {%- endmacro %}
