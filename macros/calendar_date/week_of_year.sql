@@ -17,6 +17,11 @@
     cast(ceil(dayofyear({{ date }}) / 7) as int)
 {%- endmacro %}
 
+{%- macro exasol__week_of_year(date) -%}
+    {# WW = week of year where week 1 starts on the first day of the year (non-ISO) #}
+    cast(to_char({{ date }}, 'WW') as {{ dbt.type_int() }})
+{%- endmacro %}
+
 {# {%- macro spark__week_of_year(date) -%}
 weekofyear({{ date }})
 {%- endmacro %} #}

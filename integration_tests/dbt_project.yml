@@ -28,4 +28,4 @@ vars:
 
 models:
   dbt_date_integration_tests:
-    +materialized: "{{ 'ephemeral' if target.name == 'trino' else 'table' }}"
+    +materialized: table

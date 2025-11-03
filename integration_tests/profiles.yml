@@ -68,3 +68,13 @@ integration_tests:
       schema: "{{ env_var('TRINO_SCHEMA') }}"
       timezone: "{{ env_var('TRINO_TIMEZONE') }}"
       threads: 12
+
+    exasol:
+      type: exasol
+      dsn: "{{ env_var('EXASOL_HOST', 'localhost/E8693D9B3E66D1C6144BEF868EA94EB572ABD3038FF7AAD992F8380DE5A4D55E') }}:{{ env_var('EXASOL_PORT', '8563') }}"
+      user: "{{ env_var('EXASOL_USER', 'sys') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_EXASOL_PASS', 'exasol') }}"
+      database: "{{ env_var('EXASOL_SCHEMA', 'dbt_date_test') }}"
+      schema: "{{ env_var('EXASOL_SCHEMA', 'dbt_date_test') }}"
+      threads: 4
+      timestamp_format: "YYYY-MM-DD HH:MI:SS.FF6"
