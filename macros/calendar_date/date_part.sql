@@ -13,3 +13,7 @@
 {% macro trino__date_part(datepart, date) -%}
     extract({{ datepart }} from {{ date }})
 {%- endmacro %}
+
+{% macro exasol__date_part(datepart, date) -%}
+    extract({{ datepart }} from {{ date }})
+{%- endmacro %}

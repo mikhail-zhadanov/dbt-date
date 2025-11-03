@@ -21,3 +21,7 @@
 {%- macro trino__to_unixtimestamp(timestamp) -%}
     to_unixtime({{ timestamp }} at time zone 'UTC')
 {%- endmacro %}
+
+{%- macro exasol__to_unixtimestamp(timestamp) -%}
+    posix_time({{ timestamp }})
+{%- endmacro %}

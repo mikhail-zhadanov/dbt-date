@@ -98,3 +98,17 @@
     {%- endif -%}
 
 {%- endmacro %}
+
+{%- macro exasol__day_of_week(date, isoweek) -%}
+
+    {%- set dow = dbt_date.date_part("day", date) -%}
+
+    {%- if isoweek -%}
+        -- Exasol's DAY() returns ISO day: Monday=1, Sunday=7
+        {{ dow }}
+    {%- else -%}
+        -- Convert to Sunday=1, Saturday=7
+        case when {{ dow }} = 7 then 1 else {{ dow }} + 1 end
+    {%- endif -%}
+
+{%- endmacro %}

@@ -38,6 +38,7 @@ packages:
 | Postgres   | :white_check_mark: |                    |
 | Spark      | :white_check_mark: |                    |
 | Trino      | :white_check_mark: |                    |
+| Exasol     |                    | :white_check_mark: |
 | Snowflake  |                    | :white_check_mark: |
 
 - **Full Support**: Macros are tested against this adapter on every pull request and merge to `main`.

@@ -108,3 +108,19 @@
     {% endif -%}
     cast(to_timestamp({{ epochs }}) at time zone 'UTC' as timestamp)
 {%- endmacro %}
+
+{%- macro exasol__from_unixtimestamp(epochs, format) -%}
+    {%- if format == "seconds" -%}
+        from_posix_time({{ epochs }})
+    {%- elif format == "milliseconds" -%}
+        from_posix_time({{ epochs }} / 1000)
+    {%- else -%}
+        {{
+            exceptions.raise_compiler_error(
+                "value "
+                ~ format
+                ~ " for `format` for from_unixtimestamp is not supported."
+            )
+        }}
+    {% endif -%}
+{%- endmacro %}

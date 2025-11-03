@@ -19,3 +19,7 @@
 {%- macro trino__day_of_year(date) -%}
     {{ dbt_date.date_part("day_of_year", date) }}
 {%- endmacro %}
+
+{%- macro exasol__day_of_year(date) -%}
+    extract(doy from {{ date }})
+{%- endmacro %}
